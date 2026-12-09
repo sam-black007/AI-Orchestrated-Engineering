@@ -248,6 +248,5 @@ MIT — see [`LICENSE`](LICENSE). Contributions welcome:
 
 <p align="center">
   <b>AI-Orchestrated Engineering</b> — describe the goal, let specialists run in parallel,<br>
-  and talk to each one directly.<br>
-  <sub>If this framework helps your workflow, a ⭐ on GitHub goes a long way.</sub>
+  and talk to each one directly.
 </p>
