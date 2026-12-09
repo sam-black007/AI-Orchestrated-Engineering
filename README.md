@@ -1,130 +1,235 @@
 # AI-Orchestrated Engineering
 
-A reusable **OpenCode** multi-agent orchestration setup: one Master
-Orchestrator that decomposes your objective and runs specialist subagents
-**in parallel**, each with its own session, responsibilities and files — and
-each one you can talk to, instruct and control directly.
+> **One goal in. A whole team of specialists working in parallel.**
+> A reusable [OpenCode](https://opencode.ai) multi-agent orchestration setup —
+> a Master Orchestrator that decomposes your objective, runs specialist
+> subagents concurrently, and lets you talk to, instruct, and control each
+> agent directly.
 
-This repo packages a real, daily-used OpenCode setup (agents, commands,
-skills, orchestrator protocol) so another developer can reproduce the same
-workflow in minutes: clone, install OpenCode, run the setup script, add
-**your own** provider/model/API key, launch.
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![OpenCode](https://img.shields.io/badge/Built%20for-OpenCode-blueviolet)
+![Agents](https://img.shields.io/badge/Specialist%20agents-25-green)
+![Version](https://img.shields.io/badge/Version-0.1.0-orange)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
-> Domain-neutral by design: mechanical engineering, CAD, robotics, software,
-> research, electronics — the framework ships no project-specific agents.
-> It is independent of any single user's other projects.
+---
 
-## Quick start
+## Why this exists
+
+Working with AI on real engineering tasks hits a wall fast: one conversation
+juggling frontend, backend, CAD, tests, and deployment — context gets muddy,
+files get overwritten, and nothing runs in parallel.
+
+This framework packages a **real, daily-used OpenCode setup** into a portable
+repository, so another developer can reproduce the same workflow in minutes:
+
+1. **Clone** the repo
+2. **Install** OpenCode + this config (one script, automatic backup)
+3. **Configure your own** provider, models, and API key (env var, never committed)
+4. **Launch** the orchestrator and describe your goal
+5. **Watch specialists work in parallel** — then chat with any of them directly
+
+No credentials, personal paths, or machine-specific settings ship in this
+repo — only placeholders. Send your own keys via environment variables.
+
+> **Domain-neutral by design.** Mechanical engineering, CAD, robotics,
+> software development, research, electronics, general engineering — the
+> framework ships no project-specific agents and depends on no other project.
+> Bring your own domain; add your own agents.
+
+---
+
+## ✨ Features
+
+| Feature | What you get |
+|---|---|
+| 🎼 **Master Orchestrator** | Breaks objectives into tasks, finds dependencies & file ownership, launches agents in parallel, collects and validates results |
+| 👥 **25 specialist agents** | Frontend, backend, CAD, robotics, ROS 2, embedded, ML/CV, DevOps, security (red + blue), tester, reviewer, and more — add, remove, or re-role any of them |
+| ⚡ **True parallel execution** | Independent specialists run concurrently as separate sessions — no artificial agent cap; real limits are your provider/runtime |
+| 💬 **Direct agent chat** | Continue any agent's own session: ask questions, give instructions, request progress, review its work — without routing through the orchestrator or restarting the workflow |
+| 🎛️ **Independent control** | Pause, resume, stop, restart, view tasks / outputs / history per agent — control one without interrupting the rest (honestly scoped, see [Agent management](docs/agent-management.md)) |
+| 🔒 **Safe file coordination** | Per-agent task state + one-writer-per-file ownership assigned up front, shared facts in workspace files, git as the recovery net |
+| 🧩 **Commands & skills** | `/orchestrate`, `/deploy-check`, `/red-blue-audit`, `/scan-projects`, `/sim-check` + quality skills for coding, ML/CV, robotics/simulation, web deployment |
+| 🛡️ **Credential-free by enforcement** | Placeholder-only secrets; `scripts/validation/validate.py` fails the build if a real key, personal path, or email ever slips in |
+| 🔧 **Fully customisable** | Per-agent model pinning, new-agent template, workflow templates, project-level `AGENTS.md` — the roster is a starting point, not a cage |
+
+---
+
+## 🚀 Quick start
 
 ```bash
-git clone https://github.com/<username>/AI-Orchestrated-Engineering.git
+git clone https://github.com/sam-black007/AI-Orchestrated-Engineering.git
 cd AI-Orchestrated-Engineering
 
-# Windows (PowerShell):        .\scripts\install\install-opencode.ps1
-# Linux / macOS:               bash scripts/install/install-opencode.sh
-# Then install this framework's config (backs up yours first):
-# Windows:                     .\scripts\setup\setup.ps1
-# Linux/macOS:                 bash scripts/setup/setup.sh
+# 1. Install OpenCode
+#    Windows (PowerShell):        .\scripts\install\install-opencode.ps1
+#    Linux / macOS:               bash scripts/install/install-opencode.sh
 
-# Configure YOUR provider + API key (env var, never committed):
-#   see docs/configuration.md  (AIE_API_KEY, {env:AIE_API_KEY} placeholder)
+# 2. Install this framework's config (backs up yours first — never overwrites
+#    an existing opencode.json without -Force / --force)
+#    Windows:                     .\scripts\setup\setup.ps1
+#    Linux/macOS:                 bash scripts/setup/setup.sh
 
-mkdir <your-project>   # your own project folder (setup only installs config)
+# 3. Configure YOUR provider + API key (environment variable, never committed)
+#    See docs/configuration.md — AIE_API_KEY with the {env:AIE_API_KEY} placeholder
+
+# 4. Launch in your own project
+mkdir <your-project>
 cd <your-project> && opencode
 # Inside OpenCode:  /orchestrate <a multi-part objective>
 ```
 
-Full walkthrough: [`INSTALLATION.md`](INSTALLATION.md).
+Full walkthrough (prerequisites, providers, troubleshooting):
+[`INSTALLATION.md`](INSTALLATION.md)
 
-## How it works
+**Validate your install:**
+
+```bash
+python scripts/validation/validate.py   # secret scan + structure checks
+python -m pytest tests -q               # packaging + fresh-install rehearsal
+```
+
+---
+
+## 🧭 How it works
 
 ```
-You -> Master Orchestrator --+-> Frontend Developer (own session, own files)
-                             +-> Backend Developer  (own session, own files)
-                             +-> CAD Designer       (own session, own files)
-                             +-> Tester -> verifies the combined result
-          ^-- talk to any agent directly by continuing its session
+                        ┌── Frontend Developer ── own session, own files
+                        ├── Backend Developer ─── own session, own files
+   You ──► Master       ├── CAD Designer ──────── own session, own files
+            Orchestrator├── Robotics Engineer ─── own session, own files
+                        └── Tester ────────────── verifies the combined result
+            ▲
+            └── talk to any agent directly by continuing its session
 ```
 
 - **Orchestrator** (`opencode/agents/orchestrator.md` + `opencode/AGENTS.md`):
   understands the goal, breaks it into tasks, identifies dependencies and
   file ownership, launches independent specialists in parallel, collects and
   validates results.
-- **Parallel subagents**: each specialist is an OpenCode subagent definition
-  in `opencode/agents/` (25 packaged roles; add/remove/pin-models freely).
-  Independent tasks run concurrently as separate sessions — no artificial
-  cap; real limits are your provider/runtime's.
-- **Direct agent communication**: every subagent keeps its own conversation
-  history and task context. Continue a session to ask questions, give extra
-  instructions, request progress or review its work — no need to route
-  through the orchestrator, and no workflow restart. Instructions that affect
-  shared work surface back to the orchestrator; yours are never overwritten.
-- **Independent control**: pause/resume/stop/restart/view tasks, outputs and
-  history per agent. Honest detail — OpenCode has no external freeze/kill
-  switch, so pause and graceful stop are cooperative (message + checkpoint
-  file), forced termination means abandoning the session, and restart is a
-  new session seeded from the checkpoint. The full capability table and
-  recipes are in [`docs/agent-management.md`](docs/agent-management.md);
-  we don't claim controls the runtime can't verify.
-- **Context & files**: per-agent task state/history/instructions, shared
-  facts in workspace files, one-writer-per-file ownership assigned up front,
-  and git as the recovery net. A stopped/abandoned agent stops being
-  steered and cannot keep modifying shared files.
+- **Parallel subagents**: 25 packaged roles in `opencode/agents/`. Independent
+  tasks run concurrently as separate sessions.
+- **Direct communication**: every subagent keeps its own conversation history
+  and task context. Instructions that affect shared work surface back to the
+  orchestrator; yours are never overwritten.
+- **Independent control — the honest version:** OpenCode has no external
+  freeze/kill switch, so pause and graceful stop are cooperative (message +
+  checkpoint file), forced termination means abandoning the session, and
+  restart is a new session seeded from the checkpoint. We document exactly
+  what the runtime can verify — see
+  [`docs/agent-management.md`](docs/agent-management.md).
+- **Context & files:** per-agent state/history/instructions, shared facts in
+  workspace files, one-writer-per-file ownership, git as recovery. A
+  stopped/abandoned agent stops being steered and cannot keep modifying
+  shared files.
 
-## What's inside
+Deeper dive: [`docs/architecture.md`](docs/architecture.md) ·
+mechanism notes in [`orchestration/`](orchestration/)
+
+---
+
+## 📁 What's inside
 
 ```
 opencode/            the framework config (installed to ~/.config/opencode)
   AGENTS.md          global orchestrator protocol + specialist routing table
-  agents/            25 agent definitions (orchestrator, explorer, reviewer, ...)
-  commands/          /orchestrate, /deploy-check, /red-blue-audit, /scan-projects, /sim-check
-  skills/            coding-quality, ml-computer-vision, robotics-simulation, webpage-deployment
-  configuration/     opencode.json.example (secret-free; {env:AIE_API_KEY} placeholder)
-orchestration/       how each mechanism works (parallel, tasks, communication, lifecycle)
-templates/           new-agent template, workflows, project configurations
-scripts/             install/ (OpenCode), setup/ (config, with backup), validation/
-examples/            parallel-execution and multi-agent-workflow walkthroughs
-docs/                architecture, configuration, agent-management, troubleshooting, testing
-tests/               packaging + fresh-install setup rehearsal
+  agents/            25 agent definitions (orchestrator, explorer, reviewer, …)
+  commands/          /orchestrate · /deploy-check · /red-blue-audit ·
+                     /scan-projects · /sim-check
+  skills/            coding-quality · ml-computer-vision ·
+                     robotics-simulation · webpage-deployment
+  configuration/     opencode.json.example (secret-free; {env:AIE_API_KEY})
+orchestration/       how each mechanism works (parallel, tasks, comms, lifecycle)
+templates/           new-agent template · workflow templates · project configs
+scripts/             install/ (OpenCode) · setup/ (config + backup) · validation/
+examples/            parallel-execution & multi-agent-workflow walkthroughs
+docs/                architecture · configuration · agent-management ·
+                     troubleshooting · testing
+tests/               packaging checks + fresh-install setup rehearsal
 ```
 
-**Framework vs user configuration:** agents/commands/skills/protocol are
-shared framework config. Provider, models, API keys and machine paths are
-*yours* — supplied via environment variables (`AIE_API_KEY`) and your local
-`opencode.json`; the repo contains placeholders only, never credentials
-(enforced by `scripts/validation/validate.py`).
+**Framework vs user configuration:** agents, commands, skills, and the
+orchestrator protocol are shared framework config. Provider, models, API
+keys, and machine paths are *yours* — via environment variables
+(`AIE_API_KEY`) and your local `opencode.json`. The repo contains
+placeholders only, never credentials (enforced by the validator).
 
-## Customise it
+---
+
+## 👥 The specialist roster
+
+A starting team you can reshape freely:
+
+| Area | Agents |
+|---|---|
+| **Core** | Master Orchestrator · Codebase Explorer · Software Architect · Code Reviewer · Tester |
+| **Software** | Frontend Developer · Backend Developer · Python Developer · C++ Developer · UI UX Designer · DevOps Engineer · Web Deployer |
+| **Engineering & robotics** | CAD Designer · Mechanical Engineer · Electronics Engineer · Robotics Engineer · ROS 2 Developer · Control Systems Engineer · Embedded Firmware Engineer · MuJoCo Simulation · PX4 Simulation |
+| **AI / security** | ML & CV Engineer · MLOps Engineer · Hacker Red Team · Hacker Blue Team |
+
+**Commands:** `/orchestrate` (parallel plan + verify) · `/deploy-check` ·
+`/red-blue-audit` · `/scan-projects` · `/sim-check`
+
+**Skills:** `coding-quality` · `ml-computer-vision` · `robotics-simulation` ·
+`webpage-deployment` — load the relevant one per task for domain standards.
+
+---
+
+## 🔧 Customise it
 
 - **New agent:** copy `templates/agents/new-agent.md` to
-  `opencode/agents/<name>.md`, set `name`/`description`/`mode`, optionally pin
-  `model:` per agent.
-- **Different team:** delete unused agents, edit prompts/responsibilities —
+  `opencode/agents/<name>.md`, set `name` / `description` / `mode`, optionally
+  pin `model:` per agent.
+- **Different team:** delete unused agents, edit prompts and responsibilities —
   nothing is hard-coded to a fixed roster.
+- **Cheaper/faster runs:** pin lightweight models to some agents and strong
+  models to others in each agent's frontmatter.
 - **Your project:** add a project-level `AGENTS.md` (template in
   `templates/project-configurations/`) instead of editing shared files.
-- **Workflows:** adapt `templates/workflows/` and `examples/`.
+- **Workflows:** adapt `templates/workflows/` and `examples/` to your domain.
 
 See [`docs/configuration.md`](docs/configuration.md).
 
-## Documentation
+---
 
-- [`INSTALLATION.md`](INSTALLATION.md) — prerequisites to running orchestrator
-- [`docs/architecture.md`](docs/architecture.md) — how parallel execution,
-  sessions and file ownership actually work
-- [`docs/configuration.md`](docs/configuration.md) — providers, models, API keys
-- [`docs/agent-management.md`](docs/agent-management.md) — per-agent chat and
-  lifecycle controls, honestly scoped
-- [`docs/troubleshooting.md`](docs/troubleshooting.md)
-- [`docs/testing.md`](docs/testing.md) — what was tested, what is partial/blocked
+## 📚 Documentation
 
-## Validate your install
+| Document | Contents |
+|---|---|
+| [`INSTALLATION.md`](INSTALLATION.md) | Prerequisites → install → configure → launch |
+| [`docs/architecture.md`](docs/architecture.md) | How parallel execution, sessions, and file ownership actually work |
+| [`docs/configuration.md`](docs/configuration.md) | Providers, models, API keys (`AIE_API_KEY`), per-agent pinning |
+| [`docs/agent-management.md`](docs/agent-management.md) | Per-agent chat & lifecycle controls — honestly scoped to what OpenCode verifies |
+| [`docs/testing.md`](docs/testing.md) | 15-scenario test record: tested / partial / blocked, nothing oversold |
+| [`docs/troubleshooting.md`](docs/troubleshooting.md) | Common failures and fixes |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to improve the framework |
+
+---
+
+## 🧪 Testing & honesty
+
+This repo distinguishes **implemented**, **tested**, **partially
+implemented**, and **blocked by runtime** in
+[`docs/testing.md`](docs/testing.md) — including the cooperative nature of
+pause/stop in OpenCode. Features are never marked complete from a config
+file or a UI alone. Run it yourself:
 
 ```bash
 python scripts/validation/validate.py
 python -m pytest tests -q
 ```
 
-## Licence
+---
 
-MIT — see [`LICENSE`](LICENSE). Contributions: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+## 📜 Licence
+
+MIT — see [`LICENSE`](LICENSE). Contributions welcome:
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+---
+
+<p align="center">
+  <b>AI-Orchestrated Engineering</b> — describe the goal, let specialists run in parallel,<br>
+  and talk to each one directly.<br>
+  <sub>If this framework helps your workflow, a ⭐ on GitHub goes a long way.</sub>
+</p>
