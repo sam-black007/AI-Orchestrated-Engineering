@@ -15,7 +15,7 @@ bash scripts/setup/setup.sh
 ```
 
 The setup script backs up any existing `~/.config/opencode` first, installs the
-25 agents / 5 commands / 4 skills / `AGENTS.md`, and creates `opencode.json`
+25 agents / 7 commands / 4 skills / `AGENTS.md`, and creates `opencode.json`
 from the example **only if you don't already have one** (use `-Force` /
 `--force` to replace; your old file is saved as `.bak`).
 

@@ -40,7 +40,7 @@ bash scripts/setup/setup.sh
 
 This backs up any existing `~/.config/opencode` (Windows:
 `%USERPROFILE%\.config\opencode`) to a timestamped sibling folder, then
-installs the 25 agents, 5 commands, 4 skills and global `AGENTS.md`. It does
+installs the 25 agents, 7 commands, 4 skills and global `AGENTS.md`. It does
 **not** overwrite your existing `opencode.json` unless you pass `-Force` /
 `--force` (your previous file is kept as `opencode.json.bak`).
 

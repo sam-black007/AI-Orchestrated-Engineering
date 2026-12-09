@@ -69,3 +69,35 @@ paste-everywhere context.
 3. Dependent edits are sequenced handoffs, ideally with a checkpoint file
    between owners, and your project should be under git so any mistake is
    recoverable (`git diff`, `git checkout -- <file>`).
+
+### Lifecycle at a glance
+
+```mermaid
+stateDiagram-v2
+    [*] --> Running: task assigned
+    Running --> Paused: cooperative pause + checkpoint
+    Paused --> Running: resume message
+    Running --> Stopped: cooperative stop (finish step, checkpoint)
+    Stopped --> Running: restart: new session seeded from checkpoint
+    Running --> Abandoned: forced termination (stop steering session)
+    Abandoned --> Running: new session from checkpoint
+    Running --> Completed: task done
+    Completed --> [*]
+```
+
+### Advanced: one git worktree per agent
+
+For heavy parallel work on the same repo, give each agent its own
+[git worktree](https://git-scm.com/docs/git-worktree) so edits can never
+collide on disk:
+
+```bash
+git worktree add ../wt-frontend -b agent/frontend
+git worktree add ../wt-backend  -b agent/backend
+# point each agent session at its worktree, merge its branch when done
+git worktree remove ../wt-frontend
+```
+
+Combine with the one-writer rule above: worktrees isolate *where* agents
+write, ownership still decides *what* they may change. Clean up worktrees
+when the branch is merged (`git worktree list` shows active ones).

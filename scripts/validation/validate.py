@@ -29,7 +29,10 @@ PATTERNS = {
     "email address": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
 }
 APIKEY_RE = re.compile(r'"apiKey"\s*:\s*"([^"]+)"')
-ALLOWED_APIKEY_VALUES = {"{env:AIE_API_KEY}"}
+ALLOWED_APIKEY_VALUES = {
+    "{env:AIE_API_KEY}",
+    "ollama",
+}  # "ollama" = documented local dummy, ignores key
 
 
 def iter_files():

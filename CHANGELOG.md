@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented here.
 
+## [0.2.0]
+
+Advanced, free-to-run upgrade: visual docs, CI, handoff protocol.
+
+### Added
+
+- **Visual representation everywhere:** GitHub-rendered Mermaid diagrams
+  (orchestration flow in README, sequence diagram in
+  `docs/architecture.md`, lifecycle state diagram in
+  `docs/agent-management.md`) and an illustrative session visual
+  (`docs/assets/orchestrate-session.svg`).
+- **Free to run:** `docs/free-providers.md` — local Ollama with no key at
+  all, free-tier cloud routes, and mixing free/paid models per agent.
+  A paid API key is now explicitly optional.
+- **Handoff protocol:** `/checkpoint` writes `.opencode/handoffs/<agent>.md`;
+  `/handoff` resumes in a fresh session seeded from it (the honest OpenCode
+  restart recipe), plus a git-worktree-per-agent recipe in
+  `docs/agent-management.md`.
+- **CI:** GitHub Actions runs `validate.py` + `pytest` on Ubuntu, Windows,
+  and macOS for every push/PR.
+- **Doctor:** `scripts/validation/doctor.py` — read-only readiness check
+  (OpenCode binary, config dir, key-set boolean without printing it, git).
+
 ## [0.1.0]
 
 First open-source packaging of the author's working OpenCode setup.

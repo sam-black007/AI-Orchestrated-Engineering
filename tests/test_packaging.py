@@ -44,7 +44,7 @@ def test_agent_count_and_frontmatter():
 
 def test_commands_and_skills_present():
     commands = sorted((OC / "commands").glob("*.md"))
-    assert len(commands) == 5
+    assert len(commands) == 7
     for path in commands:
         assert frontmatter(path.read_text(encoding="utf-8")).get("description"), (
             path.name
@@ -93,7 +93,7 @@ def test_setup_script_fresh_install_and_preserves_config(tmp_path):
     )
     assert run1.returncode == 0, run1.stdout + run1.stderr
     assert len(list((cfg / "agents").glob("*.md"))) == 25
-    assert len(list((cfg / "commands").glob("*.md"))) == 5
+    assert len(list((cfg / "commands").glob("*.md"))) == 7
     assert (cfg / "AGENTS.md").is_file()
     assert (cfg / "opencode.json").is_file()
 

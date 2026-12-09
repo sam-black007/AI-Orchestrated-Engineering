@@ -3,7 +3,7 @@
 ## What this is
 
 A packaged, working **OpenCode** multi-agent setup: a Master Orchestrator
-(primary agent) plus 25 role-specialist subagents, 5 slash commands and 4
+(primary agent) plus 25 role-specialist subagents, 7 slash commands and 4
 skills, installed into your OpenCode config directory. It reproduces the
 author's day-to-day workflow: decompose a goal, run specialists in parallel,
 talk to any one of them directly, and verify outputs before merge.
@@ -24,6 +24,25 @@ You --> Master Orchestrator (primary agent, agents/orchestrator.md)
           +-> Tester             -- session D --> verifies combined output
           ^
           +-- direct chat: continue any one session (A/B/C/D) yourself
+```
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant O as Master Orchestrator
+    participant A as Specialists (parallel)
+    participant T as Tester
+    You->>O: /orchestrate goal
+    O->>O: decompose + assign file ownership
+    par parallel sessions
+        O->>A: frontend task (sole writer: ui/)
+        O->>A: backend task (sole writer: api/)
+        O->>A: CAD task (sole writer: cad/)
+    end
+    You->>A: direct chat / extra instruction
+    A-->>O: results + outputs
+    O->>T: verify combined output
+    T-->>You: consolidated result
 ```
 
 - **Parallelism is real**: the orchestrator emits all independent subagent
@@ -47,7 +66,7 @@ You --> Master Orchestrator (primary agent, agents/orchestrator.md)
 |---|---|---|
 | Global orchestrator protocol | `opencode/AGENTS.md` | `~/.config/opencode/AGENTS.md` |
 | 25 agent definitions | `opencode/agents/*.md` | `~/.config/opencode/agents/` |
-| 5 commands (`/orchestrate`, ...) | `opencode/commands/*.md` | `~/.config/opencode/commands/` |
+| 7 commands (`/orchestrate`, ...) | `opencode/commands/*.md` | `~/.config/opencode/commands/` |
 | 4 skills | `opencode/skills/*/SKILL.md` | `~/.config/opencode/skills/` |
 | Config template (no secrets) | `opencode/configuration/opencode.json.example` | `~/.config/opencode/opencode.json` |
 

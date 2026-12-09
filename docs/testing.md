@@ -11,7 +11,7 @@ Automated (this repo, run before publication):
   frontmatter structure, example config JSON validity.
 - `python -m pytest tests -q` — packaging counts/frontmatter, secret-free
   tree, template uses `{env:AIE_API_KEY}`, **fresh-install rehearsal**:
-  `setup.ps1 -TargetDir <empty>` installs 25 agents/5 commands/4 skills/
+  `setup.ps1 -TargetDir <empty>` installs 25 agents/7 commands/4 skills/
   `AGENTS.md`/`opencode.json`; a second run backs up first and preserves the
   existing `opencode.json` (skipped on non-Windows; rehearse manually with
   `AIE_CONFIG_DIR` per `docs/troubleshooting.md`).
@@ -30,7 +30,7 @@ Live OpenCode session observations (author's setup, 2026-12-09):
 
 | # | Scenario | Status |
 |---|---|---|
-| 1 | Fresh installation from a clean environment | ✅ Tested (automated fresh-install rehearsal into empty target dir; author's own machine config untouched; Linux `setup.sh` also rehearsed via WSL into a temp config dir: 25 agents / 5 commands / 4 skills) |
+| 1 | Fresh installation from a clean environment | ✅ Tested (automated fresh-install rehearsal into empty target dir; author's own machine config untouched; Linux `setup.sh` also rehearsed via WSL into a temp config dir: 25 agents / 7 commands / 4 skills) |
 | 2 | Successful OpenCode configuration initialization | ✅ Tested (same rehearsal; installed tree structure asserted) |
 | 3 | Successful orchestrator launch | ✅ Tested live (author's OpenCode setup is the packaged source; Master Orchestrator is default_agent in template) |
 | 4 | Launch five subagents simultaneously | ✅ Tested live (parallel launches observed; no artificial agent cap in config) |
