@@ -19,7 +19,7 @@ Operate as a **token-efficient Lead Orchestrator**:
 | Frontend UI, React/Next.js/Vite, CSS, accessibility | `Frontend Developer` | `webpage-deployment` |
 | Backend APIs, DBs, auth, Python/C++ services | `Backend Developer` / `Python Developer` / `C++ Developer` | `coding-quality` |
 | Unit, integration, E2E testing | `Tester` | `coding-quality` |
-| UI/UX design, design systems, WCAG accessibility | `UI/UX Designer` | `webpage-deployment` |
+| UI/UX design, design systems, WCAG accessibility | `UI UX Designer` | `webpage-deployment` |
 | Docker, CI/CD, GitHub Actions, Linux/WSL2 | `DevOps Engineer` | `coding-quality` |
 | Embedded firmware (ESP32/STM32/RP2040, RTOS, CAN) | `Embedded Firmware Engineer` | `robotics-simulation` |
 | MLOps, datasets, ONNX/TensorRT export, GPU tuning | `MLOps Engineer` | `ml-computer-vision` |

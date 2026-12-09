@@ -51,8 +51,8 @@
   },
   "plugins": [],
   "providers": {
-    "fcc": {
-      "name": "Free Claude Code (Local)",
+    "your-provider": {
+      "name": "Your Provider (OpenAI-compatible)",
       "package": "@ai-sdk/openai-compatible",
       "settings": {
         "baseURL": "https://your-provider.example/v1",
@@ -70,7 +70,7 @@
       "fusion360": {
         "type": "local",
         "command": [
-          "D:\\OpenCode\\fusion360-mcp-server\\.venv\\Scripts\\fusion360-mcp-server.exe",
+          "<your-absolute-path-to-fusion360-mcp-server.exe>",
           "--mode",
           "socket"
         ],
@@ -84,7 +84,7 @@
           "uvx",
           "freecad-mcp",
           "--freecadcmd",
-          "<your-absolute-path> 26.3\\bin\\freecadcmd.exe"
+          "<your-absolute-path-to-freecadcmd.exe>"
         ],
         "disabled": false,
         "enabled": false
@@ -92,7 +92,7 @@
       "solidcraft": {
         "type": "local",
         "command": [
-          "E:\\SolidCraft\\solidcraft-cli.exe",
+          "<your-absolute-path-to-solidcraft-cli.exe>",
           "mcp",
           "--connect",
           "127.0.0.1:7878"
@@ -133,14 +133,6 @@
         "disabled": false,
         "enabled": false
       }
-    },
-    "solidcraft": {
-      "command": [
-        "E:\\SolidCraft\\solidcraft-cli.exe",
-        "mcp"
-      ],
-      "enabled": true,
-      "type": "local"
     }
   }
 }

@@ -13,8 +13,9 @@ SRC="$REPO/opencode"
 CFG="${AIE_CONFIG_DIR:-$HOME/.config/opencode}"
 
 if [ -d "$CFG" ]; then
-  BACKUP="$CFG.backup-$(date +%Y%m%d-%H%M%S)"
+  BACKUP="$CFG.backup-$(date +%Y%m%d-%H%M%S)-$$"
   cp -R "$CFG" "$BACKUP"
+  [ -d "$BACKUP" ] || { echo "Backup failed, aborting: $BACKUP" >&2; exit 1; }
   echo "Backup of existing config: $BACKUP"
 fi
 

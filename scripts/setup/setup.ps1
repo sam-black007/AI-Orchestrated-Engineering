@@ -10,9 +10,10 @@ $Src = Join-Path $Repo "opencode"
 $Cfg = if ($TargetDir) { $TargetDir } else { Join-Path $env:USERPROFILE ".config\opencode" }
 
 if (Test-Path $Cfg) {
-    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    $stamp = "$(Get-Date -Format 'yyyyMMdd-HHmmss')-$PID"
     $backup = "$Cfg.backup-$stamp"
     Copy-Item $Cfg $backup -Recurse -Force
+    if (-not (Test-Path $backup)) { throw "Backup failed, aborting: $backup" }
     Write-Host "Backup of existing config: $backup"
 }
 

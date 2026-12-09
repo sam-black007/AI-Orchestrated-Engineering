@@ -84,14 +84,22 @@ def main() -> int:
     print(f"agents={len(agents)} commands={len(commands)} skills={len(skills)}")
     if not agents:
         failures.append("no agent definitions packaged")
+    agent_names = set()
     for path in agents:
         fm = frontmatter(path.read_text(encoding="utf-8", errors="ignore"))
-        if not fm.get("name") or not fm.get("description"):
-            failures.append(f"agent frontmatter missing name/description: {path.name}")
+        if not fm.get("name") or not fm.get("description") or not fm.get("mode"):
+            failures.append(
+                f"agent frontmatter missing name/description/mode: {path.name}"
+            )
+        if fm.get("name"):
+            agent_names.add(fm["name"])
     for path in commands:
         fm = frontmatter(path.read_text(encoding="utf-8", errors="ignore"))
         if not fm.get("description"):
             failures.append(f"command frontmatter missing description: {path.name}")
+        # Command name = filename in OpenCode; an `agent:` pin must resolve.
+        if fm.get("agent") and fm["agent"] not in agent_names:
+            failures.append(f"command agent not packaged: {path.name} -> {fm['agent']}")
     for path in skills:
         fm = frontmatter(path.read_text(encoding="utf-8", errors="ignore"))
         if not fm.get("name") or not fm.get("description"):
@@ -99,11 +107,56 @@ def main() -> int:
                 f"skill frontmatter missing name/description: {path.parent.name}"
             )
 
-    # 3. Example config parses as JSON.
+    # Routing table in AGENTS.md must only promise packaged agents (+ builtins).
+    agents_md = oc / "AGENTS.md"
+    if agents_md.is_file():
+        allowed = agent_names | {"explore", "general"}
+        for line in agents_md.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 2 or "---" in cells[1] or cells[0].startswith("Domain"):
+                continue
+            for tok in re.findall(r"`([^`]+)`", cells[1]):
+                tok = tok.strip()
+                if tok and tok not in allowed:
+                    failures.append(
+                        f"AGENTS.md routing promises unpackaged agent: {tok}"
+                    )
+
+    # .env.example must exist and stay placeholder-only (setup scripts copy it).
+    env_example = ROOT / ".env.example"
+    if not env_example.is_file():
+        failures.append(".env.example missing (setup scripts copy it to .env)")
+    elif "your-api-key-here" not in env_example.read_text(
+        encoding="utf-8", errors="ignore"
+    ):
+        failures.append(".env.example missing placeholder AIE_API_KEY value")
+
+    # 3. Example config parses as JSON, uses only placeholders, no duplicates.
     example = oc / "configuration" / "opencode.json.example"
     try:
-        json.loads(example.read_text(encoding="utf-8"))
+        example_text = example.read_text(encoding="utf-8")
+        cfg = json.loads(example_text)
         print("opencode.json.example: valid JSON")
+        # No machine-specific absolute paths — placeholders only.
+        if re.search(r"[A-Za-z]:\\", example_text):
+            failures.append("opencode.json.example contains an absolute drive path")
+        # No legacy duplicate MCP entries beside mcp.servers, no personal provider.
+        mcp = cfg.get("mcp", {})
+        if set(mcp.keys()) != {"servers"}:
+            failures.append(
+                f"opencode.json.example mcp keys unexpected: {sorted(mcp.keys())}"
+            )
+        if "fcc" in cfg.get("providers", {}):
+            failures.append(
+                "opencode.json.example still uses personal provider key 'fcc'"
+            )
+        for server_name in mcp.get("servers", {}):
+            if example_text.count(f'"{server_name}":') > 1:
+                failures.append(
+                    f"opencode.json.example duplicate MCP entry: {server_name}"
+                )
     except (OSError, json.JSONDecodeError) as exc:
         failures.append(f"opencode.json.example invalid: {exc.__class__.__name__}")
 

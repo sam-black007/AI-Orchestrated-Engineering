@@ -29,6 +29,7 @@ cd AI-Orchestrated-Engineering
 # Configure YOUR provider + API key (env var, never committed):
 #   see docs/configuration.md  (AIE_API_KEY, {env:AIE_API_KEY} placeholder)
 
+mkdir <your-project>   # your own project folder (setup only installs config)
 cd <your-project> && opencode
 # Inside OpenCode:  /orchestrate <a multi-part objective>
 ```
