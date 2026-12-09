@@ -1,0 +1,26 @@
+# Secrets — never commit real keys/config
+.env
+*.bak
+opencode.json
+opencode.json.bak
+opencode.json.pre-*.bak
+service.json
+
+# Backups created by scripts/setup
+*.backup-*/
+config-backup*/
+
+# Python (validation/tests only)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

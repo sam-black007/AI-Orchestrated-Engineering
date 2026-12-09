@@ -1,0 +1,146 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "Master Orchestrator",
+  "formatter": true,
+  "tool_output": {
+    "max_lines": 1000,
+    "max_bytes": 40960
+  },
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 14000
+    },
+    "buffer": "15%"
+  },
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      "build/**",
+      ".next/**",
+      ".nuxt/**",
+      "__pycache__/**",
+      ".venv/**",
+      "venv/**",
+      ".git/**",
+      "target/**",
+      "coverage/**",
+      "wandb/**",
+      "runs/**",
+      "checkpoints/**",
+      "*.onnx",
+      "*.pt",
+      "*.pth"
+    ]
+  },
+  "experimental": {
+    "todo": true,
+    "subagent_depth": 2
+  },
+  "agents": {
+    "compaction": {
+      "model": "your-provider/your-model"
+    },
+    "title": {
+      "model": "your-provider/your-model"
+    },
+    "summary": {
+      "model": "your-provider/your-model"
+    }
+  },
+  "plugins": [],
+  "providers": {
+    "fcc": {
+      "name": "Free Claude Code (Local)",
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "https://your-provider.example/v1",
+        "apiKey": "{env:AIE_API_KEY}"
+      },
+      "models": {
+        "your-model-name": {
+          "name": "Your Model"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "fusion360": {
+        "type": "local",
+        "command": [
+          "D:\\OpenCode\\fusion360-mcp-server\\.venv\\Scripts\\fusion360-mcp-server.exe",
+          "--mode",
+          "socket"
+        ],
+        "disabled": false,
+        "enabled": false
+      },
+      "freecad": {
+        "type": "local",
+        "protocol": "2026-07-28",
+        "command": [
+          "uvx",
+          "freecad-mcp",
+          "--freecadcmd",
+          "<your-absolute-path> 26.3\\bin\\freecadcmd.exe"
+        ],
+        "disabled": false,
+        "enabled": false
+      },
+      "solidcraft": {
+        "type": "local",
+        "command": [
+          "E:\\SolidCraft\\solidcraft-cli.exe",
+          "mcp",
+          "--connect",
+          "127.0.0.1:7878"
+        ],
+        "disabled": false,
+        "enabled": false
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "<your-absolute-path>",
+          "mcp"
+        ],
+        "cwd": "<your-absolute-path>",
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        },
+        "pool": true,
+        "enabled": false
+      },
+      "context7": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@upstash/context7-mcp"
+        ],
+        "disabled": false,
+        "enabled": false
+      },
+      "eng-orchestrator": {
+        "type": "local",
+        "command": [
+          "<your-absolute-path>",
+          "-m",
+          "orchestrator.mcp_server"
+        ],
+        "disabled": false,
+        "enabled": false
+      }
+    },
+    "solidcraft": {
+      "command": [
+        "E:\\SolidCraft\\solidcraft-cli.exe",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
+    }
+  }
+}

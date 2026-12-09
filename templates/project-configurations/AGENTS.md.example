@@ -1,0 +1,21 @@
+# Project-level AGENTS.md -- copy to your project root and adapt.
+# Project rules extend the global protocol in opencode/AGENTS.md;
+# they never replace the framework's safety rules (no secrets in git,
+# verify before reporting done, one writer per file).
+
+## This project
+
+- Purpose: <one paragraph: what this project is>
+- Stack / layout: <dirs and what lives there>
+- Run tests: <exact command>
+- Build: <exact command>
+
+## Agent routing for this project
+
+- <domain in this project> -> <agent name from opencode/agents/>
+- File ownership defaults: <who owns what>
+
+## Shared context
+
+- Cross-agent facts live in: notes/shared-context.md
+- Per-agent checkpoints live in: notes/checkpoint-<agent>.md
