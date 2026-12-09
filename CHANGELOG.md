@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Repository polish: README de-duplicated (roster/commands/testing now
+  link instead of restate), CI badge + "New in 0.2.0" section in README.
+- CI bumped to actions/checkout@v7 + setup-python@v7, matrix now also
+  runs Python 3.13 on Ubuntu/Windows/macOS.
+- GitHub Discussions enabled; Dependabot (actions) + issue templates added.
+- `docs/assets/social-preview.png` generated for the repo social-preview
+  upload (Settings → Social preview).
+
 ## [0.2.0]
 
 Advanced, free-to-run upgrade: visual docs, CI, handoff protocol.

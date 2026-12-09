@@ -7,17 +7,18 @@ on:
 
 jobs:
   validate:
-    name: validate (${{ matrix.os }})
+    name: validate (${{ matrix.os }}, py${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - name: Install test deps
         run: python -m pip install pytest
       - name: Validate packaged framework (secret scan + structure)

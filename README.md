@@ -11,6 +11,7 @@
 ![Agents](https://img.shields.io/badge/Specialist%20agents-25-green)
 ![Version](https://img.shields.io/badge/Version-0.2.0-orange)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
+[![CI](https://github.com/sam-black007/AI-Orchestrated-Engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/sam-black007/AI-Orchestrated-Engineering/actions/workflows/ci.yml)
 
 ---
 
@@ -32,10 +33,9 @@ repository, so another developer can reproduce the same workflow in minutes:
 No credentials, personal paths, or machine-specific settings ship in this
 repo — only placeholders. Send your own keys via environment variables.
 
-> **Domain-neutral by design.** Mechanical engineering, CAD, robotics,
-> software development, research, electronics, general engineering — the
-> framework ships no project-specific agents and depends on no other project.
-> Bring your own domain; add your own agents.
+> **Domain-neutral by design.** Engineering, CAD, robotics, software,
+> research, electronics — no project-specific agents, no dependencies on
+> other projects. Bring your domain; add your own agents.
 
 ---
 
@@ -53,6 +53,17 @@ repo — only placeholders. Send your own keys via environment variables.
 | 🆓 **Free to run** | Local models (Ollama, no key at all) and free-tier cloud options documented — a paid key is optional, never required ([guide](docs/free-providers.md)) |
 | 🛡️ **Credential-free by enforcement** | Placeholder-only secrets; `scripts/validation/validate.py` fails the build if a real key, personal path, or email ever slips in |
 | 🔧 **Fully customisable** | Per-agent model pinning, new-agent template, workflow templates, project-level `AGENTS.md` — the roster is a starting point, not a cage |
+
+---
+
+## 🆕 New in 0.2.0
+
+- **Free to run** — local Ollama or free-tier models; a paid key is optional ([guide](docs/free-providers.md))
+- **`/checkpoint` + `/handoff`** — save and resume agent work across sessions, honestly scoped
+- **CI on every push** — validation + tests on Ubuntu, Windows & macOS (badge above)
+- **Visual docs** — architecture, sequence & lifecycle diagrams, plus a ready-to-run `doctor` check
+
+Full notes: [`CHANGELOG.md`](CHANGELOG.md) · [GitHub release v0.2.0](https://github.com/sam-black007/AI-Orchestrated-Engineering/releases/tag/v0.2.0)
 
 ---
 
@@ -155,8 +166,8 @@ orchestration/       how each mechanism works (parallel, tasks, comms, lifecycle
 templates/           new-agent template · workflow templates · project configs
 scripts/             install/ (OpenCode) · setup/ (config + backup) · validation/
 examples/            parallel-execution & multi-agent-workflow walkthroughs
-docs/                architecture · configuration · agent-management ·
-                     troubleshooting · testing
+docs/                architecture · configuration · free-providers ·
+                     agent-management · troubleshooting · testing
 tests/               packaging checks + fresh-install setup rehearsal
 ```
 
@@ -179,12 +190,8 @@ A starting team you can reshape freely:
 | **Engineering & robotics** | CAD Designer · Mechanical Engineer · Electronics Engineer · Robotics Engineer · ROS 2 Developer · Control Systems Engineer · Embedded Firmware Engineer · MuJoCo Simulation · PX4 Simulation |
 | **AI / security** | ML & CV Engineer · MLOps Engineer · Hacker Red Team · Hacker Blue Team |
 
-**Commands:** `/orchestrate` (parallel plan + verify) · `/deploy-check` ·
-`/red-blue-audit` · `/scan-projects` · `/sim-check` · `/checkpoint`
-(pause-point file) · `/handoff` (resume in a fresh seeded session)
-
-**Skills:** `coding-quality` · `ml-computer-vision` · `robotics-simulation` ·
-`webpage-deployment` — load the relevant one per task for domain standards.
+Commands (`/orchestrate`, `/checkpoint`, `/handoff`, …) and skills live in
+[`opencode/`](opencode/) — see [What's inside](#-whats-inside).
 
 ---
 
@@ -226,12 +233,9 @@ This repo distinguishes **implemented**, **tested**, **partially
 implemented**, and **blocked by runtime** in
 [`docs/testing.md`](docs/testing.md) — including the cooperative nature of
 pause/stop in OpenCode. Features are never marked complete from a config
-file or a UI alone. Run it yourself:
-
-```bash
-python scripts/validation/validate.py
-python -m pytest tests -q
-```
+file or a UI alone — every claim is graded in
+[`docs/testing.md`](docs/testing.md), and you can re-run the same checks
+yourself (`validate.py` + `pytest`, see Quick start).
 
 ---
 
